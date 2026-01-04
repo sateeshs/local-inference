@@ -1,0 +1,28 @@
+services:
+  llama-cpp-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: llama-cpp-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/models
+      - ./data:/app/data
+    environment:
+      - LLAMA_CPP_MODEL_PATH=/models
+      - LLAMA_CPP_SERVER_HOST=0.0.0.0
+      - LLAMA_CPP_SERVER_PORT=8080
+    command: >
+      --model /models/SearchAgent-8B-hq.Q8_0.gguf
+      --host 0.0.0.0
+      --port 8080
+      --ctx-size 4096
+      --threads 4
+      --n-gpu-layers 33
+      --no-auth
+    # Uncomment and modify the healthcheck as needed
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 3
+    #   start_period: 40s
