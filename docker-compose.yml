@@ -14,6 +14,11 @@ services:
       - "8080:8080"
     volumes:
       - ./models:/models
+    environment:
+      LLAMA_ARG_CHAT_TEMPLATE_FILE: /models/templates/llama-cpp-lfm2.jinja
+      LLAMA_ARG_JINJA: "1"
+      LLAMA_API_KEY: "xxxxxxxxxxxxxxxxxxxxxx"
+      LLM_API_KEY: "xxxxxxxxxxxxxxxxxxxxxx"
     command: >
       --model /models/SearchAgent-8B-hq.Q8_0.gguf
       --host 0.0.0.0
