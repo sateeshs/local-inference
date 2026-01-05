@@ -53,7 +53,10 @@ command: >
   --port 8080
   --ctx-size 4096
   --threads 8
-  --n-gpu-layers 50
+  --cpu-threads-batch 8
+  --batch-size 512
+  --ubatch-size 512
+  --n-gpu-layers 60
 ```
 
 ## Supported Models
