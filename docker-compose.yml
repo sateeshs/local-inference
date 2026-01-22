@@ -1,5 +1,5 @@
 services:
-  llama-cpp-server:
+  llama-cpp-glm-45-falsh-server:
     image: ghcr.io/ggml-org/llama.cpp:server
     container_name: llama-cpp-server
     runtime: nvidia
@@ -15,15 +15,21 @@ services:
     volumes:
       - ./models:/models
     environment:
-      LLAMA_ARG_CHAT_TEMPLATE_FILE: /models/templates/llama-cpp-lfm2.jinja
+      LLAMA_ARG_CHAT_TEMPLATE_FILE: /models/templates/glm4_5_flash.jinja #/models/templates/llama-cpp-lfm2.jinja
       LLAMA_ARG_JINJA: "1"
-      LLAMA_API_KEY: "xxxxxxxxxxxxxxxxxxxxxx"
-      LLM_API_KEY: "xxxxxxxxxxxxxxxxxxxxxx"
+      LLAMA_API_KEY: "xxxxxxxxxxxxxxxxxxxxx1"
+      LLAMA_ARG_CTX_SIZE: 4096
+      LLAMA_ARG_N_PARALLEL: 2
+      LLAMA_ARG_ENDPOINT_METRICS: 1
+      LLAMA_ARG_PORT: 8080
     command: >
-      --model /models/SearchAgent-8B-hq.Q8_0.gguf
+      --model /models/GLM4.5-Flash/GLM-4.7-Flash-Q4_K_M.gguf
       --host 0.0.0.0
       --port 8080
-      --n-gpu-layers 40
+      --ctx-size 1024
+      --n-gpu-layers 26
+      --threads 8
+
     # Uncomment and modify the healthcheck as needed
     # healthcheck:
     #   test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
